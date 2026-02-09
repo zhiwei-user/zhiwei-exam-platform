@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智维科技考试学习平台</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-top">
+                <h1>智维科技考试学习平台</h1>
+                <p class="header-slogan">重技术 · 讲服务 · 求创新</p>
+            </div>
+            <nav class="nav" id="main-nav" style="display: none;">
+                <button id="exam-type-btn" class="nav-btn">考试类型</button>
+                <button id="quiz-btn" class="nav-btn">开始答题</button>
+                <button id="add-btn" class="nav-btn">添加题目</button>
+                <button id="manage-btn" class="nav-btn">管理题目</button>
+                <button id="progress-btn" class="nav-btn">学习进度</button>
+                <button id="wrong-questions-nav-btn" class="nav-btn">错题集</button>
+                <button id="logout-btn" class="nav-btn">退出登录</button>
+            </nav>
+        </header>
+        
+        <main class="main">
+            <!-- 登录界面 -->
+            <section id="login-section" class="section active">
+                <div class="auth-container">
+                    <h2>登录</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-username">考生姓名</label>
+                            <input type="text" id="login-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">密码</label>
+                            <input type="password" id="login-password" placeholder="请输入密码" required>
+                        </div>
+                        <button type="submit" class="auth-btn">登录</button>
+                        <p class="auth-switch">还没有账号？<a href="#" id="switch-to-register">立即注册</a></p>
+                    </form>
+                </div>
+            </section>
+            
+            <!-- 注册界面 -->
+            <section id="register-section" class="section">
+                <div class="auth-container">
+                    <h2>注册</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-username">考生姓名</label>
+                            <input type="text" id="register-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">密码</label>
+                            <input type="password" id="register-password" placeholder="请设置密码" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm-password">确认密码</label>
+                            <input type="password" id="register-confirm-password" placeholder="请确认密码" required>
+                        </div>
+                        <button type="submit" class="auth-btn">注册</button>
+                        <p class="auth-switch">已有账号？<a href="#" id="switch-to-login">立即登录</a></p>
+                    </form>
+                </div>
+            </section>
+            <!-- 考试类型选择区域 -->
+            <section id="exam-type-section" class="section">
+                <div class="exam-type-container">
+                    <div class="user-card" id="user-card" style="display: none;">
+                        <span class="user-icon">👤</span>
+                        <span class="user-name" id="user-name"></span>
+                    </div>
+                    <h2>选择考试类型</h2>
+                    <div class="exam-types">
+                        <div class="exam-type-card" data-category="安装技术">
+                            <h3>安装技术</h3>
+                            <p>测试您对安装技术、运维实操等技术知识的掌握程度</p>
+                            <button class="start-exam-btn">开始考试</button>
+                        </div>
+                        <div class="exam-type-card" data-category="安全">
+                            <h3>安全</h3>
+                            <p>测试您对行车、安装、测试安全等知识的掌握程度</p>
+                            <button class="start-exam-btn">开始考试</button>
+                        </div>
+                        <div class="exam-type-card" data-category="服务">
+                            <h3>服务</h3>
+                            <p>测试您对客户服务、沟通技巧等知识的掌握程度</p>
+                            <button class="start-exam-btn">开始考试</button>
+                        </div>
+                        <div class="exam-type-card" data-category="综合能力测试">
+                            <h3>综合能力测试</h3>
+                            <p>模拟考试：随机抽取50道各类题型，每题1分，考完后评估打分</p>
+                            <button class="start-exam-btn">开始测试</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 答题区域 -->
+            <section id="quiz-section" class="section">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <div class="quiz-info">
+                            <h2 class="question-title">问题 <span id="question-number">1</span>/<span id="total-questions">0</span></h2>
+                            <div class="exam-category" id="exam-category">考试类型：全部</div>
+                        </div>
+                        <div class="timer" id="timer">00:00</div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span id="correct-count">0</span> 正确 / <span id="total-count">0</span> 总题数
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <p class="question-text" id="question-text">加载中...</p>
+                        <div class="options" id="options"></div>
+                        <div class="feedback" id="feedback"></div>
+                        <div class="explanation" id="explanation"></div>
+                        <div class="quiz-controls">
+                            <button id="prev-btn" class="control-btn" disabled>上一题</button>
+                            <button id="check-btn" class="control-btn primary">检查答案</button>
+                            <button id="next-btn" class="control-btn" disabled>下一题</button>
+                            <button id="exit-btn" class="control-btn">退出</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 添加题目区域 -->
+            <section id="add-section" class="section">
+                <div class="add-container">
+                    <h2>添加题目</h2>
+                    <form id="add-form">
+                        <div class="form-group">
+                            <label for="question-type">题目类型</label>
+                            <select id="question-type" required>
+                                <option value="">请选择</option>
+                                <option value="single">单选题</option>
+                                <option value="multiple">多选题</option>
+                                <option value="truefalse">判断题</option>
+                                <option value="essay">解答题</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="question-input">题目内容</label>
+                            <textarea id="question-input" required></textarea>
+                        </div>
+                        <div class="form-group" id="options-group">
+                            <label>选项</label>
+                            <div class="options-input">
+                                <input type="text" id="option-a" placeholder="选项 A" required>
+                                <input type="text" id="option-b" placeholder="选项 B" required>
+                                <input type="text" id="option-c" placeholder="选项 C">
+                                <input type="text" id="option-d" placeholder="选项 D">
+                            </div>
+                        </div>
+                        <div class="form-group" id="correct-answer-group">
+                            <label for="correct-answer">正确答案</label>
+                            <select id="correct-answer" required>
+                                <option value="">请选择</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="correct-answers-group" style="display: none;">
+                            <label for="correct-answers">正确答案（多选，用逗号分隔，如：A,B,C）</label>
+                            <input type="text" id="correct-answers" placeholder="请输入正确答案">
+                        </div>
+                        <div class="form-group" id="essay-answer-group" style="display: none;">
+                            <label for="essay-answer">参考答案</label>
+                            <textarea id="essay-answer" placeholder="请输入参考答案"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="explanation-input">解析</label>
+                            <textarea id="explanation-input" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">分类</label>
+                            <select id="category" required>
+                                <option value="">请选择</option>
+                                <option value="安装技术">安装技术</option>
+                                <option value="安全">安全</option>
+                                <option value="服务">服务</option>
+                                <option value="综合能力测试">综合能力测试</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">添加题目</button>
+                    </form>
+                </div>
+            </section>
+            
+            <!-- 管理题目区域 -->
+            <section id="manage-section" class="section">
+                <div class="manage-container">
+                    <h2>管理题目</h2>
+                    <div class="filter">
+                        <select id="category-filter">
+                            <option value="all">所有分类</option>
+                            <option value="安装技术">安装技术</option>
+                            <option value="安全">安全</option>
+                            <option value="服务">服务</option>
+                            <option value="综合能力测试">综合能力测试</option>
+                        </select>
+                    </div>
+                    <div class="questions-list" id="questions-list"></div>
+                </div>
+            </section>
+            
+            <!-- 学习进度展示区域 -->
+            <section id="progress-section" class="section">
+                <div class="progress-container">
+                    <h2>学习进度统计</h2>
+                    <div class="progress-overview">
+                        <div class="progress-card">
+                            <h3>总体统计</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">总答题数</span>
+                                    <span class="stat-value" id="total-answered">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">正确答题数</span>
+                                    <span class="stat-value" id="total-correct">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">总体正确率</span>
+                                    <span class="stat-value" id="overall-accuracy">0%</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">总用时</span>
+                                    <span class="stat-value" id="total-time">00:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-progress">
+                        <h3>分类统计</h3>
+                        <div class="category-stats" id="category-stats"></div>
+                    </div>
+                    <div class="wrong-questions-section">
+                        <h3>错题集</h3>
+                        <div class="wrong-questions-container">
+                            <p id="wrong-questions-empty" class="empty-message">暂无错题记录</p>
+                            <div id="wrong-questions-list" class="wrong-questions-list"></div>
+                            <button id="review-wrong-questions" class="review-btn" style="display: none;">复习错题</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 错题复习区域 -->
+            <section id="wrong-questions-section" class="section">
+                <div class="wrong-questions-review-container">
+                    <h2>错题复习</h2>
+                    <div class="wrong-questions-header">
+                        <span class="question-count">第 <span id="wrong-question-number">1</span>/<span id="wrong-total-questions">0</span> 题</span>
+                        <button id="exit-wrong-questions" class="exit-btn">退出复习</button>
+                    </div>
+                    <div class="question-card" id="wrong-question-card">
+                        <p class="question-text" id="wrong-question-text">加载中...</p>
+                        <div class="options" id="wrong-options"></div>
+                        <div class="feedback" id="wrong-feedback"></div>
+                        <div class="explanation" id="wrong-explanation"></div>
+                        <div class="quiz-controls">
+                            <button id="wrong-prev-btn" class="control-btn" disabled>上一题</button>
+                            <button id="wrong-check-btn" class="control-btn primary">检查答案</button>
+                            <button id="wrong-next-btn" class="control-btn" disabled>下一题</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="questions.js"></script>
+        <script src="restore_questions.js"></script>
+        <script src="script.js"></script>
+</body>
+</html>
